@@ -27,7 +27,7 @@ jobs:
         with:
           name: Backend Unit Tests Report  
           path: bugtracker-backend/test-results.xml
-          reporter: junit
+          reporter: jest-junit
 
       - name: Execute Backend Unit Tests
         working-directory: ./bugtracker-backend
