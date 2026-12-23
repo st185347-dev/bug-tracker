@@ -9,6 +9,10 @@ on:
 jobs:
   unit-tests-backend:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      checks: write
     steps:
       - uses: actions/checkout@v4
 
@@ -21,21 +25,27 @@ jobs:
       - name: Install go-junit-report
         run: go install github.com/jstemmer/go-junit-report@latest 
 
+      - name: Execute Backend Unit Tests
+        working-directory: ./bugtracker-backend
+        run: |
+          set -o pipefail
+          go test -v ./... 2>&1 | go-junit-report > test-results.xml
+
       - name: Publish Backend Test Results
         uses: dorny/test-reporter@v1
         if: always()
         with:
           name: Backend Unit Tests Report  
           path: bugtracker-backend/test-results.xml
-          reporter: jest-junit
-
-      - name: Execute Backend Unit Tests
-        working-directory: ./bugtracker-backend
-        run: go test -v ./... 2>&1 | go-junit-report > test-results.xml
+          reporter: java-junit
 
   unit-tests-frontend:
     needs: unit-tests-backend
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      checks: write
     steps:
       - uses: actions/checkout@v4
 
