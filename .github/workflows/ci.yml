@@ -66,8 +66,9 @@ jobs:
       - name: Execute Frontend Unit Tests
         working-directory: ./bugtracker-frontend
         run: |
+          set -o pipefail
           npm ci
-          npm test | tee full_outuput/txt
+          npm test 2>&1 | tee full_output.txt
 
           echo "## Frontend Test Coverage Results" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
